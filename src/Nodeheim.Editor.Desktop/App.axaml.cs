@@ -24,10 +24,10 @@ public partial class App : Application
                 .AddFormat(JsonFormat.Value)
                 .AddFormat(XmlFormat.Value)
                 .UseStorage(FileStorage.Value)
-                .AddEngine()
-                .AddSectionMapper(EditorSections.Owner, EditorSections.Surface)
+                .AddOwner(new EngineOwner())
+                .AddOwner(new EditorOwner())
                 .Build();
-            ShellViewModel shell = new(documentRepository);
+            ShellViewModel shell = new(documentRepository, EditorOwner.Surface);
             desktop.MainWindow = new MainWindow() { DataContext = shell };
         }
 

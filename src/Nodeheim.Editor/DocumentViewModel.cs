@@ -1,6 +1,7 @@
 ﻿using Nodeheim.Domain;
 using Nodeheim.Editor.Domain;
 using Nodeheim.Persistence;
+using Nodeheim.Persistence.Documents;
 
 namespace Nodeheim.Editor;
 
@@ -13,12 +14,13 @@ public class DocumentViewModel
     /// Initializes a new instance of the <see cref="DocumentViewModel"/> class.
     /// </summary>
     /// <param name="document">The document to edit.</param>
-    public DocumentViewModel(LoadedDocument document)
+    /// <param name="surfaceSectionType">The section type through which the surface is reached in the document.</param>
+    public DocumentViewModel(NodeheimDocument document, SectionType<Surface> surfaceSectionType)
     {
-        LoadedDocument = document;
+        Document = document;
 
-        Graph = document.Get<Graph>();
-        Surface = document.Get<Surface>();
+        Graph = document.Get(EngineOwner.Graph);
+        Surface = document.Get(surfaceSectionType);
         ReconcileSurface();
 
         SurfaceViewModel = new(Graph, Surface);
@@ -38,7 +40,7 @@ public class DocumentViewModel
     /// <summary>
     /// Gets the document that is edited and passed back when saving.
     /// </summary>
-    internal LoadedDocument LoadedDocument { get; }
+    internal NodeheimDocument Document { get; }
 
     /// <summary>
     /// Gets the graph that the document represents and the surface view model edits.

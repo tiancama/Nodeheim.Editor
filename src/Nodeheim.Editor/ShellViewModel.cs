@@ -1,8 +1,10 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+using Nodeheim.Editor.Domain;
 using Nodeheim.Issues;
 using Nodeheim.Persistence;
+using Nodeheim.Persistence.Documents;
 
 namespace Nodeheim.Editor;
 
@@ -12,15 +14,18 @@ namespace Nodeheim.Editor;
 public class ShellViewModel : INotifyPropertyChanged
 {
     private readonly IDocumentRepository _documentRepository;
+    private readonly SectionType<Surface> _surfaceSectionType;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ShellViewModel"/> class with an empty document.
     /// </summary>
     /// <param name="documentRepository">The repository through which documents are loaded.</param>
+    /// <param name="surfaceSectionType">The section type through which the surface is reached in a document.</param>
 
-    public ShellViewModel(IDocumentRepository documentRepository)
+    public ShellViewModel(IDocumentRepository documentRepository, SectionType<Surface> surfaceSectionType)
     {
         _documentRepository = documentRepository;
+        _surfaceSectionType = surfaceSectionType;
         New();
     }
 
@@ -34,7 +39,7 @@ public class ShellViewModel : INotifyPropertyChanged
     public IReadOnlyList<DocumentFormatDescriptor> Formats => _documentRepository.Formats;
 
     [MemberNotNull(nameof(ActiveDocument))]
-    public void Open(LoadedDocument document) => ActiveDocument = new(document);
+    public void Open(NodeheimDocument document) => ActiveDocument = new(document, _surfaceSectionType);
 
     /// <summary>
     /// Replaces the active document with a new, empty document.
@@ -57,7 +62,7 @@ public class ShellViewModel : INotifyPropertyChanged
     public string? Load(string location)
     {
         IssueCollector collector = new();
-        LoadedDocument? document = _documentRepository.Load(location, collector);
+        NodeheimDocument? document = _documentRepository.Load(location, collector);
 
         if (document is not null)
             Open(document);
@@ -78,7 +83,7 @@ public class ShellViewModel : INotifyPropertyChanged
     public string? Save(string location)
     {
         IssueCollector collector = new();
-        _documentRepository.Save(location, ActiveDocument.LoadedDocument, collector);
+        _documentRepository.Save(location, ActiveDocument.Document, collector);
 
         return collector.Issues.Count == 0 ? null : FormatIssues(collector.Issues);
     }
