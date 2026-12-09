@@ -61,13 +61,13 @@ public class ShellViewModel : INotifyPropertyChanged
     /// </remarks>
     public string? Load(string location)
     {
-        IssueCollector collector = new();
-        NodeheimDocument? document = _documentRepository.Load(location, collector);
+        IssueCollection issues = new();
+        NodeheimDocument? document = _documentRepository.Load(location, issues);
 
         if (document is not null)
             Open(document);
 
-        return collector.Issues.Count == 0 ? null : FormatIssues(collector.Issues);
+        return issues.Count == 0 ? null : FormatIssues(issues);
     }
 
     /// <summary>
@@ -82,13 +82,13 @@ public class ShellViewModel : INotifyPropertyChanged
     /// </remarks>
     public string? Save(string location)
     {
-        IssueCollector collector = new();
-        _documentRepository.Save(location, ActiveDocument.Document, collector);
+        IssueCollection issues = new();
+        _documentRepository.Save(location, ActiveDocument.Document, issues);
 
-        return collector.Issues.Count == 0 ? null : FormatIssues(collector.Issues);
+        return issues.Count == 0 ? null : FormatIssues(issues);
     }
 
-    private static string FormatIssues(IReadOnlyList<Issue> issues)
+    private static string FormatIssues(IReadOnlyCollection<Issue> issues)
     {
         IEnumerable<string> lines = issues.Select(issue => issue.Path is null
             ? $"[{issue.Kind}] {issue.Code}: {issue.Message}"
