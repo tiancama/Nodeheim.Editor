@@ -1,7 +1,13 @@
 <Project>
 
   <PropertyGroup>
-    <EngineRoot>$(MSBuildThisFileDirectory)..\Nodeheim\src\</EngineRoot>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <NodeheimVersion>0.5.0</NodeheimVersion>
   </PropertyGroup>
 
 </Project>

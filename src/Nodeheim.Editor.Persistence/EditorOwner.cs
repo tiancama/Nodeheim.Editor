@@ -1,19 +1,19 @@
 ﻿using Nodeheim.Editor.Domain;
-using Nodeheim.Persistence.Documents;
+using Nodeheim.Persistence;
 
 namespace Nodeheim.Editor.Persistence;
 
 /// <summary>
 /// Represents the owner <c>editor</c>.
 /// </summary>
-public sealed class EditorOwner : IOwner
+public sealed class EditorOwner : ISectionOwner
 {
     private const string OwnerName = "editor";
 
     /// <summary>
-    /// Gets the section type <c>editor.surface</c>.
+    /// Gets the section key <c>editor.surface</c>.
     /// </summary>
-    public static SectionType<Surface> Surface { get; } = new(OwnerName, "surface");
+    public static SectionKey<Surface> Surface { get; } = new(OwnerName, "surface");
 
     /// <inheritdoc/>
     public string Name => OwnerName;

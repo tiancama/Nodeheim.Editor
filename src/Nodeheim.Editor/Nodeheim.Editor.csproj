@@ -1,14 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(EngineRoot)Nodeheim.Domain\Nodeheim.Domain.csproj" />
-    <ProjectReference Include="$(EngineRoot)Nodeheim.Issues\Nodeheim.Issues.csproj" />
-    <ProjectReference Include="$(EngineRoot)Nodeheim.Persistence\Nodeheim.Persistence.csproj" />
+    <PackageReference Include="Nodeheim.Persistence" Version="$(NodeheimVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Nodeheim.Editor.Domain\Nodeheim.Editor.Domain.csproj" />
   </ItemGroup>
+
 </Project>

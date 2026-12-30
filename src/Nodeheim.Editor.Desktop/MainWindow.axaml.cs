@@ -40,25 +40,25 @@ public partial class MainWindow : Window
         }
     }
 
-    private static List<FilePickerFileType> CreateFileTypeFilters(IReadOnlyList<DocumentFormatDescriptor> descriptors)
+    private static List<FilePickerFileType> CreateFileTypeFilters(IReadOnlyList<IDocumentFormat> formats)
     {
         List<FilePickerFileType> filters =
         [
             new("All supported formats")
             {
-                Patterns = descriptors.SelectMany(d => d.FileExtensions)
+                Patterns = formats.SelectMany(f => f.DefaultFileExtensions)
                     .Select(e => "*" + e).ToList()
             }
         ];
 
-        foreach (DocumentFormatDescriptor descriptor in descriptors)
+        foreach (IDocumentFormat format in formats)
         {
-            if (descriptor.FileExtensions.Count == 0)
+            if (format.DefaultFileExtensions.Count == 0)
                 continue;
 
-            filters.Add(new FilePickerFileType(descriptor.Name)
+            filters.Add(new FilePickerFileType(format.Name)
             {
-                Patterns = descriptor.FileExtensions.Select(e => "*" + e).ToList()
+                Patterns = format.DefaultFileExtensions.Select(e => "*" + e).ToList()
             });
         }
 
@@ -66,12 +66,12 @@ public partial class MainWindow : Window
         return filters;
     }
 
-    private static List<FilePickerFileType> CreateSaveFileTypes(IReadOnlyList<DocumentFormatDescriptor> descriptors) =>
-        descriptors
-            .Where(descriptor => descriptor.FileExtensions.Count > 0)
-            .Select(descriptor => new FilePickerFileType(descriptor.Name)
+    private static List<FilePickerFileType> CreateSaveFileTypes(IReadOnlyList<IDocumentFormat> formats) =>
+        formats
+            .Where(format => format.DefaultFileExtensions.Count > 0)
+            .Select(format => new FilePickerFileType(format.Name)
             {
-                Patterns = descriptor.FileExtensions.Select(e => "*" + e).ToList()
+                Patterns = format.DefaultFileExtensions.Select(e => "*" + e).ToList()
             })
             .ToList();
 
@@ -139,9 +139,7 @@ public partial class MainWindow : Window
         if (file?.TryGetLocalPath() is not { } path)
             return;
 
-        string? report = Shell.Save(path);
-        if (report is not null)
-            ShowIssues(report);
+        Shell.Save(path);
     }
 
     private void ShowIssues(string report)

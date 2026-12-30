@@ -1,7 +1,7 @@
 ﻿using Nodeheim.Editor.Domain;
 using Nodeheim.Issues;
-using Nodeheim.Persistence.Documents;
-using static Nodeheim.Persistence.Documents.TreeElement;
+using Nodeheim.Persistence;
+using static Nodeheim.Persistence.TreeElement;
 
 namespace Nodeheim.Editor.Persistence;
 
@@ -10,7 +10,6 @@ namespace Nodeheim.Editor.Persistence;
 /// </summary>
 internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
 {
-    private const string SurfaceName = "surface";
     private const string DefaultsName = "defaults";
     private const string NodesName = "nodes";
     private const string NodeName = "node";
@@ -19,26 +18,19 @@ internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
     private const string YName = "y";
     private const string RadiusName = "radius";
 
-    public SectionType<Surface> SectionType => EditorOwner.Surface;
+    public SectionKey<Surface> SectionKey => EditorOwner.Surface;
 
-    public ContentVersion ContentVersion => new(0, 1);
+    public ContentVersion? ContentVersion => new(0, 1);
 
-    public Surface? Read(DocumentSection? section, SectionIssues issues)
+    public Surface? Read(Section section, SectionIssues issues)
     {
-        if (section is null)
-            return new Surface();
-
-        if (!ContentVersion.TryParse(section.ContentVersion, out ContentVersion version) || version != ContentVersion)
+        if (section.ContentVersion != ContentVersion)
         {
             issues.Add(EditorIssues.UnsupportedContentVersion, "Unsupported content version; the section is not read.");
             return null;
         }
 
-        if (section.Content is not { } content)
-        {
-            issues.Add(EditorIssues.InvalidStructure, "Missing content; the section is not read.");
-            return null;
-        }
+        TreeElement content = section.Content;
 
         if (content.GetElement(NodesName) is not { } nodes)
         {
@@ -84,11 +76,12 @@ internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
         return surface;
     }
 
-    public TreeElement Write(Surface model) =>
-        Branch(SurfaceName,
-            Branch(DefaultsName, Branch(NodeName, Leaf(RadiusName, TreeConvert.ToValue(model.DefaultNodeRadius)))),
-            Branch(NodesName, Branches(NodeName, model.Nodes.OrderBy(pair => pair.Key),
-                pair => WriteNode(pair.Key, pair.Value))));
+    public IEnumerable<TreeElement> Write(Surface model) =>
+    [
+        Branch(DefaultsName, Branch(NodeName, Leaf(RadiusName, TreeConvert.ToValue(model.DefaultNodeRadius)))),
+        Branch(NodesName, Branches(NodeName, model.Nodes.OrderBy(pair => pair.Key),
+            pair => WriteNode(pair.Key, pair.Value))),
+    ];
 
     private static IEnumerable<TreeElement> WriteNode(Guid id, SurfaceNode node)
     {

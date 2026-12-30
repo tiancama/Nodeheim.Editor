@@ -26,10 +26,9 @@ Nodeheim.Editor/
 
 Prerequisites: the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
-The editor references the engine projects directly. Both repositories are developed together; clone the latest `main` of each into the same parent folder:
+The editor uses the engine as NuGet packages (`Nodeheim.Persistence` and its format and storage packages); they are restored by the build.
 
 ```bash
-git clone https://github.com/tiancama/Nodeheim.git
 git clone https://github.com/tiancama/Nodeheim.Editor.git
 cd Nodeheim.Editor
 
@@ -40,7 +39,7 @@ dotnet build
 dotnet run --project src/Nodeheim.Editor.Desktop
 ```
 
-The path to the engine is set by `EngineRoot` in `Directory.Build.props`.
+The engine version is set by `NodeheimVersion` in `Directory.Build.props`.
 
 ## Using the editor
 
@@ -61,7 +60,7 @@ Clicking a connection selects both of its endpoints; dragging it moves both.
 
 - **Language / runtime:** C# 14 on .NET 10 (LTS)
 - **UI:** Avalonia (MVVM); Windows, other platforms untested
-- **Engine:** Nodeheim, referenced as source projects
+- **Engine:** Nodeheim, referenced as NuGet packages
 
 ## Status
 

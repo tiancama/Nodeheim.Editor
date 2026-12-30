@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using Nodeheim.Editor.Domain;
 using Nodeheim.Issues;
 using Nodeheim.Persistence;
-using Nodeheim.Persistence.Documents;
 
 namespace Nodeheim.Editor;
 
@@ -14,18 +13,18 @@ namespace Nodeheim.Editor;
 public class ShellViewModel : INotifyPropertyChanged
 {
     private readonly IDocumentRepository _documentRepository;
-    private readonly SectionType<Surface> _surfaceSectionType;
+    private readonly SectionKey<Surface> _surfaceSectionKey;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ShellViewModel"/> class with an empty document.
     /// </summary>
     /// <param name="documentRepository">The repository through which documents are loaded.</param>
-    /// <param name="surfaceSectionType">The section type through which the surface is reached in a document.</param>
+    /// <param name="surfaceSectionKey">The section key through which the surface is reached in a document.</param>
 
-    public ShellViewModel(IDocumentRepository documentRepository, SectionType<Surface> surfaceSectionType)
+    public ShellViewModel(IDocumentRepository documentRepository, SectionKey<Surface> surfaceSectionKey)
     {
         _documentRepository = documentRepository;
-        _surfaceSectionType = surfaceSectionType;
+        _surfaceSectionKey = surfaceSectionKey;
         New();
     }
 
@@ -36,10 +35,10 @@ public class ShellViewModel : INotifyPropertyChanged
     /// </summary>
     public DocumentViewModel ActiveDocument { get; private set => SetProperty(ref field, value); }
 
-    public IReadOnlyList<DocumentFormatDescriptor> Formats => _documentRepository.Formats;
+    public IReadOnlyList<IDocumentFormat> Formats => _documentRepository.Formats;
 
     [MemberNotNull(nameof(ActiveDocument))]
-    public void Open(NodeheimDocument document) => ActiveDocument = new(document, _surfaceSectionType);
+    public void Open(NodeheimDocument document) => ActiveDocument = new(document, _surfaceSectionKey);
 
     /// <summary>
     /// Replaces the active document with a new, empty document.
@@ -74,18 +73,21 @@ public class ShellViewModel : INotifyPropertyChanged
     /// Saves the active document to the specified location.
     /// </summary>
     /// <param name="location">The storage location of the document, such as a file path.</param>
-    /// <returns>
-    /// A report of the issues found while saving, one line per issue, or <see langword="null"/> if there are none.
-    /// </returns>
     /// <remarks>
+    /// The document format is chosen by the file extension of <paramref name="location"/>, ignoring case.
     /// Exceptions from the document repository are not caught.
     /// </remarks>
-    public string? Save(string location)
+    /// <exception cref="InvalidOperationException">
+    /// No format in <see cref="Formats"/> has the file extension of <paramref name="location"/>.
+    /// </exception>
+    public void Save(string location)
     {
-        IssueCollection issues = new();
-        _documentRepository.Save(location, ActiveDocument.Document, issues);
+        string extension = Path.GetExtension(location);
+        IDocumentFormat format = _documentRepository.Formats.FirstOrDefault(f =>
+                f.DefaultFileExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
+            ?? throw new InvalidOperationException($"No document format for '{extension}'.");
 
-        return issues.Count == 0 ? null : FormatIssues(issues);
+        _documentRepository.Save(location, ActiveDocument.Document, format);
     }
 
     private static string FormatIssues(IReadOnlyCollection<Issue> issues)
