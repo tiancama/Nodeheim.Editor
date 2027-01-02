@@ -16,10 +16,10 @@ The editor lets you create nodes on a canvas, connect them, and save the result 
 ```
 Nodeheim.Editor/
 └── src/
-    ├── Nodeheim.Editor.Domain/       # domain: surface and node positions
-    ├── Nodeheim.Editor.Persistence/  # section mapper: surface in documents
-    ├── Nodeheim.Editor/              # frontend: framework-free view models
-    └── Nodeheim.Editor.Desktop/      # composition root and Avalonia views
+    ├── Nodeheim.Editor.Domain/        # domain: surface and node positions
+    ├── Nodeheim.Editor.Persistence/   # section mapper: surface in documents
+    ├── Nodeheim.Editor.Presentation/  # presentation: framework-free view models
+    └── Nodeheim.Editor.Desktop/       # composition root and Avalonia views
 ```
 
 ## Getting started

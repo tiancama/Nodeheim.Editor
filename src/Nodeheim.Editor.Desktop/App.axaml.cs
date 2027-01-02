@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Nodeheim.Editor.Persistence;
+using Nodeheim.Editor.Presentation;
 using Nodeheim.Persistence;
 
 namespace Nodeheim.Editor.Desktop;

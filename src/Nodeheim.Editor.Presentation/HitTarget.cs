@@ -1,4 +1,4 @@
-﻿namespace Nodeheim.Editor;
+﻿namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents the result of a hit test on the editor surface.

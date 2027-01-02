@@ -1,6 +1,6 @@
 ﻿using Nodeheim.Editor.Domain;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents the state after a grab on an already selected target, before it is

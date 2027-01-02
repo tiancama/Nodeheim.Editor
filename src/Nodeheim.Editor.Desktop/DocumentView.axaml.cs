@@ -5,6 +5,7 @@ using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Nodeheim.Editor.Presentation;
 
 namespace Nodeheim.Editor.Desktop;
 

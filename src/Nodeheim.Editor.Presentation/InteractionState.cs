@@ -1,6 +1,6 @@
 ﻿using Nodeheim.Editor.Domain;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents a state of the pointer interaction on the editor surface.

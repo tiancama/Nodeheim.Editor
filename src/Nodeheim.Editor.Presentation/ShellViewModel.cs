@@ -5,7 +5,7 @@ using Nodeheim.Editor.Domain;
 using Nodeheim.Issues;
 using Nodeheim.Persistence;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents the editor application with its currently active document.

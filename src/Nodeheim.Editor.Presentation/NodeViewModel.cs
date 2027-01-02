@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using Nodeheim.Domain;
 using Nodeheim.Editor.Domain;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents a node on the editor surface, wrapping a domain <see cref="Node"/> and projecting its entry in the

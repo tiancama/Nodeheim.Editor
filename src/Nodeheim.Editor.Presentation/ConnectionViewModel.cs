@@ -1,4 +1,4 @@
-﻿namespace Nodeheim.Editor;
+﻿namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents a connection between two nodes on the editor surface.

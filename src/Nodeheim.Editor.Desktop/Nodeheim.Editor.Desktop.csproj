@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Nodeheim.Editor\Nodeheim.Editor.csproj" />
+    <ProjectReference Include="..\Nodeheim.Editor.Presentation\Nodeheim.Editor.Presentation.csproj" />
     <ProjectReference Include="..\Nodeheim.Editor.Persistence\Nodeheim.Editor.Persistence.csproj" />
   </ItemGroup>
 

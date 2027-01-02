@@ -1,6 +1,6 @@
 ﻿using Nodeheim.Editor.Domain;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents the context of the interaction state machine: holds the current state

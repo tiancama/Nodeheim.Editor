@@ -2,7 +2,7 @@
 using Nodeheim.Editor.Domain;
 using Nodeheim.Persistence;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents an open world in the editor, with its surface and pointer interaction.

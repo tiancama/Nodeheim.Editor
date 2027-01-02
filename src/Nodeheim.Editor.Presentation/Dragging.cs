@@ -1,6 +1,6 @@
 ﻿using Nodeheim.Editor.Domain;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents an active drag of the selected nodes.

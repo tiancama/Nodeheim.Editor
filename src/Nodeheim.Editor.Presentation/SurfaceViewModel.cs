@@ -2,7 +2,7 @@
 using Nodeheim.Domain;
 using Nodeheim.Editor.Domain;
 
-namespace Nodeheim.Editor;
+namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
 /// Represents the state of the editor: the nodes and connections on the surface

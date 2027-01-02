@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Nodeheim.Editor.Presentation;
 using Nodeheim.Persistence;
 
 namespace Nodeheim.Editor.Desktop;

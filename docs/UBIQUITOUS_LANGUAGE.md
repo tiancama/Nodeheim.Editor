@@ -12,7 +12,7 @@ Editor-owned terms. Engine terms: engine documentation <!-- TODO: link -->; do n
 ## Roles
 - domain: `Editor.Domain`; always the editor's domain.
 - section mapper: `Editor.Persistence`; implements the engine's section mapper interface for editor sections.
-- frontend: `Editor`; UI-framework-free view models and interaction logic.
+- presentation: `Editor.Presentation`; UI-framework-free view models and interaction logic.
 - composition root: `Editor.Desktop`; wires all parts, hosts the views.
 
 ## Terms
