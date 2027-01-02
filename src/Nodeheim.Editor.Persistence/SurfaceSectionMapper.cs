@@ -79,7 +79,7 @@ internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
     public IEnumerable<TreeElement> Write(Surface model) =>
     [
         Branch(DefaultsName, Branch(NodeName, Leaf(RadiusName, TreeConvert.ToValue(model.DefaultNodeRadius)))),
-        Branch(NodesName, Branches(NodeName, model.Nodes.OrderBy(pair => pair.Key),
+        Branch(NodesName, Branches(NodeName, model.Nodes,
             pair => WriteNode(pair.Key, pair.Value))),
     ];
 
