@@ -65,9 +65,13 @@ internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
             if (node.GetElement(RadiusName) is not null)
             {
                 if (TryReadRadius(node, out double value))
+                {
                     radius = value;
+                }
                 else
+                {
                     issues.Add(EditorIssues.InvalidValue, "Invalid node radius; the default radius is used.", node);
+                }
             }
 
             surface.SetNode(id, new SurfaceNode(new SurfacePosition(x, y), radius));
@@ -89,7 +93,9 @@ internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
         yield return Leaf(XName, TreeConvert.ToValue(node.Position.X));
         yield return Leaf(YName, TreeConvert.ToValue(node.Position.Y));
         if (node.Radius is { } radius)
+        {
             yield return Leaf(RadiusName, TreeConvert.ToValue(radius));
+        }
     }
 
     private static Surface ReadDefaults(TreeElement content, SectionIssues issues)
@@ -97,7 +103,9 @@ internal sealed class SurfaceSectionMapper : ISectionMapper<Surface>
         TreeElement? defaults = content.GetElement(DefaultsName);
         TreeElement? defaultNode = defaults?.GetElement(NodeName);
         if (defaultNode is not null && TryReadRadius(defaultNode, out double radius))
+        {
             return new Surface(radius);
+        }
 
         TreeElement nearest = defaultNode?.GetElement(RadiusName) ?? defaultNode ?? defaults ?? content;
         issues.Add(EditorIssues.InvalidValue,

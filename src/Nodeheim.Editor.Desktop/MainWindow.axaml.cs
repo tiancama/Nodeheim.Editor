@@ -55,7 +55,9 @@ public partial class MainWindow : Window
         foreach (IDocumentFormat format in formats)
         {
             if (format.DefaultFileExtensions.Count == 0)
+            {
                 continue;
+            }
 
             filters.Add(new FilePickerFileType(format.Name)
             {
@@ -106,7 +108,9 @@ public partial class MainWindow : Window
     {
         IStorageProvider? storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
         if (storageProvider is null)
+        {
             return;
+        }
 
         IReadOnlyList<IStorageFile> files = await storageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
@@ -116,18 +120,24 @@ public partial class MainWindow : Window
         });
 
         if (files is not [{ } file] || file.TryGetLocalPath() is not { } path)
+        {
             return;
+        }
 
         string? report = Shell.Load(path);
         if (report is not null)
+        {
             ShowIssues(report);
+        }
     }
 
     private async void OnSaveAsClick(object? sender, RoutedEventArgs e)
     {
         IStorageProvider? storageProvider = TopLevel.GetTopLevel(this)?.StorageProvider;
         if (storageProvider is null)
+        {
             return;
+        }
 
         IStorageFile? file = await storageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
@@ -138,7 +148,9 @@ public partial class MainWindow : Window
         });
 
         if (file?.TryGetLocalPath() is not { } path)
+        {
             return;
+        }
 
         Shell.Save(path);
     }

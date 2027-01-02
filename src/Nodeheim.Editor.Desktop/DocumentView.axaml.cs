@@ -22,10 +22,14 @@ public partial class DocumentView : UserControl
     private void OnCanvasPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (sender is not Visual canvas)
+        {
             throw new ArgumentException("Handler must be attached to a Visual.", nameof(sender));
+        }
 
         if (Controller is not { } controller)
+        {
             return;
+        }
 
         HitTarget target = Resolve(e);
         var isCtrlPressed = e.KeyModifiers.HasFlag(KeyModifiers.Control);
@@ -52,7 +56,9 @@ public partial class DocumentView : UserControl
     private void OnCanvasPointerMoved(object? sender, PointerEventArgs e)
     {
         if (sender is not Visual canvas)
+        {
             throw new ArgumentException("Handler must be attached to a Visual.", nameof(sender));
+        }
 
         PointerPoint point = e.GetCurrentPoint(canvas);
         if (point.Properties.IsLeftButtonPressed)
@@ -67,7 +73,9 @@ public partial class DocumentView : UserControl
     private void OnCanvasDoubleTapped(object? sender, TappedEventArgs e)
     {
         if (sender is not Visual canvas)
+        {
             throw new ArgumentException("Handler must be attached to a Visual.", nameof(sender));
+        }
 
         Controller?.CreateNode(e.GetPosition(canvas).ToSurfacePosition());
     }
@@ -75,7 +83,9 @@ public partial class DocumentView : UserControl
     private void OnConnectionLineLoaded(object? sender, RoutedEventArgs e)
     {
         if (sender is not Line line || line.DataContext is not ConnectionViewModel connection)
+        {
             return;
+        }
 
         var selectionBinding = new MultiBinding
         {

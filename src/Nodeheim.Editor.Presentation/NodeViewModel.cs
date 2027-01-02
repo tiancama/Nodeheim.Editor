@@ -102,7 +102,10 @@ public class NodeViewModel : INotifyPropertyChanged
 
     private void SetProperty<T>(ref T storage, T value, [CallerMemberName] string? name = null)
     {
-        if (EqualityComparer<T>.Default.Equals(storage, value)) return;
+        if (EqualityComparer<T>.Default.Equals(storage, value))
+        {
+            return;
+        }
         storage = value;
         OnPropertyChanged(name);
     }

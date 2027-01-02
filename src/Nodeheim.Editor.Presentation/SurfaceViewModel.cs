@@ -146,7 +146,10 @@ public class SurfaceViewModel : ISurfaceOperations
     /// <inheritdoc />
     public void ConnectSelectedNodes()
     {
-        if (_selectedNodes.Count <= 1) return;
+        if (_selectedNodes.Count <= 1)
+        {
+            return;
+        }
 
         for (int i = 0; i < _selectedNodes.Count - 1; i++)
         {
@@ -160,13 +163,18 @@ public class SurfaceViewModel : ISurfaceOperations
     /// <inheritdoc />
     public void DisconnectSelectedNodes()
     {
-        if (_selectedNodes.Count <= 1) return;
+        if (_selectedNodes.Count <= 1)
+        {
+            return;
+        }
 
         for (int i = 0; i < _selectedNodes.Count - 1; i++)
+        {
             for (int j = i + 1; j < _selectedNodes.Count; j++)
             {
                 DeleteConnection(_selectedNodes[i], _selectedNodes[j]);
             }
+        }
     }
 
     /// <inheritdoc />
