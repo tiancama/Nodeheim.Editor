@@ -43,13 +43,13 @@ public abstract class InteractionState
     public virtual void OnExit() { }
 
     /// <summary>
-    /// Handles an exclusive selection gesture on a target.
+    /// Handles an exclusive gesture on a target.
     /// </summary>
     /// <param name="target">The target that was hit.</param>
     public virtual void OnExclusive(HitTarget target) { }
 
     /// <summary>
-    /// Handles a toggling selection gesture on a target.
+    /// Handles a toggling gesture on a target.
     /// </summary>
     /// <param name="target">The target that was hit.</param>
     public virtual void OnToggle(HitTarget target) { }
@@ -73,7 +73,7 @@ public abstract class InteractionState
     public virtual void OnPointerReleased() { }
 
     /// <summary>
-    /// Handles a request to create a node.
+    /// Handles a command to create a node.
     /// </summary>
     /// <param name="position">The center position of the new node.</param>
     public virtual void OnCreateNode(SurfacePosition position) { }

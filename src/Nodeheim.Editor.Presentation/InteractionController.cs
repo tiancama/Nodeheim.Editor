@@ -25,13 +25,13 @@ public class InteractionController
     }
 
     /// <summary>
-    /// Forwards an exclusive selection gesture on a target to the current state.
+    /// Forwards an exclusive gesture on a target to the current state.
     /// </summary>
     /// <param name="target">The target that was hit.</param>
     public void Exclusive(HitTarget target) => _current.OnExclusive(target);
 
     /// <summary>
-    /// Forwards a toggling selection gesture on a target to the current state.
+    /// Forwards a toggling gesture on a target to the current state.
     /// </summary>
     /// <param name="target">The target that was hit.</param>
     public void Toggle(HitTarget target) => _current.OnToggle(target);
@@ -55,7 +55,7 @@ public class InteractionController
     public void PointerReleased() => _current.OnPointerReleased();
 
     /// <summary>
-    /// Forwards a request to create a node to the current state.
+    /// Forwards a command to create a node to the current state.
     /// </summary>
     /// <param name="position">The center position of the new node.</param>
     public void CreateNode(SurfacePosition position) => _current.OnCreateNode(position);

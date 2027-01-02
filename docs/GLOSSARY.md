@@ -1,6 +1,6 @@
 # Ubiquitous Language
 
-Editor-owned terms. Engine terms: engine documentation <!-- TODO: link -->; do not redefine.
+Editor-owned terms. Engine terms: [engine documentation](https://github.com/tiancama/Nodeheim/blob/v0.5.0/docs/package/README.md); do not redefine.
 
 ## Rules
 - Never alone: "agent" (coding agent, AI agent; world agent, `Agent` in code), "position", "reference", "type".
@@ -16,10 +16,10 @@ Editor-owned terms. Engine terms: engine documentation <!-- TODO: link -->; do n
 - composition root: `Editor.Desktop`; wires all parts, hosts the views.
 
 ## Terms
-- surface: the plane nodes are placed on. Holds one surface node per node ID: center (surface position) and optional radius overriding the default.
+- surface: the plane nodes are placed on. Holds one surface node per node ID: center (surface position) and optional radius overriding the default. A surface position belongs to the editor; it is not a position in the world.
 - canvas: view element showing the surface; views and README only.
-- connection: displays the link between two nodes; no state besides its endpoints, no direction (ADR-0007).
-- selection: the selected nodes; a connection counts as selected when both endpoints are (ADR-0007).
+- connection: displays the link between two nodes; no state besides its endpoints, no direction.
+- selection: the selected nodes; a connection counts as selected when both endpoints are.
 - intent: input forwarded to the interaction controller; a gesture (pointer-based, meaning depends on interaction state) or a command (discrete action).
-- exclusive / toggle: press without / with Ctrl; replaces / toggles the selection. grab: press on a node or connection; may start a drag. Details: ADR-0008.
-- owner `editor`, section `editor.surface`: `defaults/node/radius`; repeated `nodes/node` with `id`, `x`, `y`, optional `radius`.
+- exclusive / toggle: press without / with Ctrl; replaces / toggles the selection. grab: press on a node or connection; may start a drag.
+- section `editor.surface`: belongs to the owner `editor` and stores the surface.

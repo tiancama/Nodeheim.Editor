@@ -6,7 +6,7 @@ using Nodeheim.Editor.Domain;
 namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
-/// Represents a node on the editor surface, wrapping a domain <see cref="Node"/> and projecting its entry in the
+/// Represents a node on the editor surface, wrapping a <see cref="Node"/> and projecting its surface node in the
 /// <see cref="Surface"/>.
 /// </summary>
 public class NodeViewModel : INotifyPropertyChanged
@@ -17,8 +17,8 @@ public class NodeViewModel : INotifyPropertyChanged
     /// <summary>
     /// Initializes a new instance of the <see cref="NodeViewModel"/> class.
     /// </summary>
-    /// <param name="model">The domain node to wrap.</param>
-    /// <param name="surface">The surface that holds the node's entry.</param>
+    /// <param name="model">The node to wrap.</param>
+    /// <param name="surface">The surface that holds the node's surface node.</param>
     /// <param name="operations">The operations through which the node's position is changed.</param>
     public NodeViewModel(Node model, Surface surface, ISurfaceOperations operations)
     {
@@ -43,7 +43,7 @@ public class NodeViewModel : INotifyPropertyChanged
     /// </remarks>
     public double X
     {
-        get => Entry.Position.X;
+        get => SurfaceNode.Position.X;
         set => _operations.MoveNode(this, new SurfacePosition(value, Y));
     }
 
@@ -56,14 +56,14 @@ public class NodeViewModel : INotifyPropertyChanged
     /// </remarks>
     public double Y
     {
-        get => Entry.Position.Y;
+        get => SurfaceNode.Position.Y;
         set => _operations.MoveNode(this, new SurfacePosition(X, value));
     }
 
     /// <summary>
     /// Gets the radius of the node: its own radius if it has one; otherwise, the surface's default.
     /// </summary>
-    public double Radius => Entry.Radius ?? _surface.DefaultNodeRadius;
+    public double Radius => SurfaceNode.Radius ?? _surface.DefaultNodeRadius;
 
     /// <summary>
     /// Gets or sets a value indicating whether the node is selected.
@@ -76,19 +76,19 @@ public class NodeViewModel : INotifyPropertyChanged
     internal Node Model { get; }
 
     /// <summary>
-    /// Gets the node's entry in the surface.
+    /// Gets the node's surface node in the surface.
     /// </summary>
-    /// <exception cref="InvalidOperationException">The surface has no entry for the node.</exception>
-    internal SurfaceNode Entry =>
-        _surface.TryGetNode(Id, out SurfaceNode entry)
-            ? entry
-            : throw new InvalidOperationException($"The surface has no entry for node '{Id}'.");
+    /// <exception cref="InvalidOperationException">The surface has no surface node for the node.</exception>
+    internal SurfaceNode SurfaceNode =>
+        _surface.TryGetNode(Id, out SurfaceNode surfaceNode)
+            ? surfaceNode
+            : throw new InvalidOperationException($"The surface has no surface node for node '{Id}'.");
 
     /// <summary>
-    /// Raises <see cref="PropertyChanged"/> for the values read from the node's entry in the surface.
+    /// Raises <see cref="PropertyChanged"/> for the values read from the node's surface node in the surface.
     /// </summary>
     /// <remarks>
-    /// Called by whoever changed the entry.
+    /// Called by whoever changed the surface node.
     /// </remarks>
     internal void NotifySurfaceNodeChanged()
     {

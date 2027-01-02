@@ -23,7 +23,7 @@ public class SurfaceViewModel : ISurfaceOperations
     /// Initializes a new instance of the <see cref="SurfaceViewModel"/> class.
     /// </summary>
     /// <param name="graph">The graph to project onto the surface.</param>
-    /// <param name="surface">The surface model with an entry for each node of the graph.</param>
+    /// <param name="surface">The surface model with a surface node for each node of the graph.</param>
     public SurfaceViewModel(Graph graph, Surface surface)
     {
         _graph = graph;
@@ -114,7 +114,7 @@ public class SurfaceViewModel : ISurfaceOperations
     /// <inheritdoc />
     public void MoveNode(NodeViewModel node, SurfacePosition position)
     {
-        _surface.SetNode(node.Id, node.Entry with { Position = position });
+        _surface.SetNode(node.Id, node.SurfaceNode with { Position = position });
         node.NotifySurfaceNodeChanged();
     }
 

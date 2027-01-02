@@ -5,7 +5,7 @@ using Nodeheim.Persistence;
 namespace Nodeheim.Editor.Presentation;
 
 /// <summary>
-/// Represents an open world in the editor, with its surface and pointer interaction.
+/// Represents an open document in the editor, with its surface and pointer interaction.
 /// </summary>
 public class DocumentViewModel
 {
@@ -39,7 +39,7 @@ public class DocumentViewModel
     }
 
     /// <summary>
-    /// Gets the surface that projects the graph for display and editing.
+    /// Gets the surface view model that projects the graph for display and editing.
     /// </summary>
     public SurfaceViewModel SurfaceViewModel { get; }
 
@@ -59,13 +59,13 @@ public class DocumentViewModel
     internal Graph Graph { get; }
 
     /// <summary>
-    /// Gets the editor's model of the surface, with an entry for each node of the graph.
+    /// Gets the editor's model of the surface, with a surface node for each node of the graph.
     /// </summary>
     internal Surface Surface { get; }
 
     /// <summary>
-    /// Brings the surface in line with the graph: adds an entry at the origin for each node without one and
-    /// removes entries whose node is not in the graph.
+    /// Brings the surface in line with the graph: adds a surface node at the origin for each node without one and
+    /// removes surface nodes whose node is not in the graph.
     /// </summary>
     private void ReconcileSurface()
     {

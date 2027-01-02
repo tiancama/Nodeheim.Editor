@@ -6,7 +6,7 @@ namespace Nodeheim.Editor.Presentation;
 /// Represents the resting state of the interaction.
 /// </summary>
 /// <remarks>
-/// Handles selection gestures and commands directly, and turns a grab into either a
+/// Handles gestures and commands directly, and turns a grab into either a
 /// pending click or an immediate drag.
 /// </remarks>
 public sealed class Idle : InteractionState
