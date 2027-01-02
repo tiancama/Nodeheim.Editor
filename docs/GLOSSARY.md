@@ -16,7 +16,7 @@ Editor-owned terms. Engine terms: [engine documentation](https://github.com/tian
 - composition root: `Editor.Desktop`; wires all parts, hosts the views.
 
 ## Terms
-- surface: the plane nodes are placed on. Holds one surface node per node ID: center (surface position) and optional radius overriding the default. A surface position belongs to the editor; it is not a position in the world.
+- surface: the plane nodes are placed on. Holds one surface node per node ID: center ([ADR-0001](adr/0001-a-nodes-position-is-its-center.md), surface position) and optional radius overriding the default. A surface position belongs to the editor; it is not a position in the world.
 - canvas: view element showing the surface; views and README only.
 - connection: displays the link between two nodes; no state besides its endpoints, no direction.
 - selection: the selected nodes; a connection counts as selected when both endpoints are.

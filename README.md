@@ -22,6 +22,8 @@ Nodeheim.Editor/
     └── Nodeheim.Editor.Desktop/       # composition root and Avalonia views
 ```
 
+The rules for changing the editor are in [`CLAUDE.md`](CLAUDE.md), the architecture decisions in [`docs/adr/`](docs/adr/).
+
 ## Getting started
 
 Prerequisites: the [.NET 10 SDK](https://dotnet.microsoft.com/download).
