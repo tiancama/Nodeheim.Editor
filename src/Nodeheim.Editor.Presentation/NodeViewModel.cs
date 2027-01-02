@@ -19,7 +19,9 @@ public class NodeViewModel : INotifyPropertyChanged
     /// </summary>
     /// <param name="model">The node to wrap.</param>
     /// <param name="surface">The surface that holds the node's surface node.</param>
-    /// <param name="operations">The operations through which the node's position is changed.</param>
+    /// <param name="operations">
+    /// The operations through which the node's position is changed and its selection is read.
+    /// </param>
     public NodeViewModel(Node model, Surface surface, ISurfaceOperations operations)
     {
         Model = model;
@@ -66,12 +68,12 @@ public class NodeViewModel : INotifyPropertyChanged
     public double Radius => SurfaceNode.Radius ?? _surface.DefaultNodeRadius;
 
     /// <summary>
-    /// Gets or sets a value indicating whether the node is selected.
+    /// Gets a value indicating whether the node is part of the current selection.
     /// </summary>
     /// <remarks>
-    /// Mirrors the selection held by <see cref="SurfaceViewModel"/>, which keeps this flag in sync.
+    /// Stores nothing; it reads the selection through <see cref="ISurfaceOperations.IsInSelection"/>.
     /// </remarks>
-    public bool IsSelected { get; set => SetProperty(ref field, value); }
+    public bool IsSelected => _operations.IsInSelection(this);
 
     internal Node Model { get; }
 
@@ -97,16 +99,14 @@ public class NodeViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(Radius));
     }
 
+    /// <summary>
+    /// Raises <see cref="PropertyChanged"/> for <see cref="IsSelected"/>.
+    /// </summary>
+    /// <remarks>
+    /// Called by whoever changed the selection.
+    /// </remarks>
+    internal void NotifySelectionChanged() => OnPropertyChanged(nameof(IsSelected));
+
     private void OnPropertyChanged([CallerMemberName] string? name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
-    private void SetProperty<T>(ref T storage, T value, [CallerMemberName] string? name = null)
-    {
-        if (EqualityComparer<T>.Default.Equals(storage, value))
-        {
-            return;
-        }
-        storage = value;
-        OnPropertyChanged(name);
-    }
 }

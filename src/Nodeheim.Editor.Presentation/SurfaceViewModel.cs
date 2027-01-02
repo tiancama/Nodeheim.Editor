@@ -190,8 +190,7 @@ public class SurfaceViewModel : ISurfaceOperations
     }
 
     /// <summary>
-    /// Selects or deselects a node, keeping the selection and the node's
-    /// <see cref="NodeViewModel.IsSelected"/> flag in sync.
+    /// Selects or deselects a node and notifies it if the selection really changed.
     /// </summary>
     /// <param name="node">The node to select or deselect.</param>
     /// <param name="selected">
@@ -204,13 +203,12 @@ public class SurfaceViewModel : ISurfaceOperations
             if (!_selectedNodes.Contains(node))
             {
                 _selectedNodes.Add(node);
-                node.IsSelected = true;
+                node.NotifySelectionChanged();
             }
         }
-        else
+        else if (_selectedNodes.Remove(node))
         {
-            _selectedNodes.Remove(node);
-            node.IsSelected = false;
+            node.NotifySelectionChanged();
         }
     }
 
